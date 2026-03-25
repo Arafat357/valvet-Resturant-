@@ -1,0 +1,207 @@
+[
+  {
+    "category": "Appetizers",
+    "dishes": [
+      {
+        "id": 1,
+        "name": "Bruschetta",
+        "description": "Toasted bread topped with tomatoes, garlic, and basil.",
+        "price": 8.99,
+        "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 6,
+        "name": "Caprese Salad",
+        "description": "Fresh mozzarella, tomatoes, and basil with balsamic glaze.",
+        "price": 10.99,
+        "image": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=300&h=200&fit=crop"
+      }
+    ]
+  },
+  {
+    "category": "Mains",
+    "dishes": [
+      {
+        "id": 3,
+        "name": "Grilled Salmon",
+        "description": "Fresh salmon with herbs and lemon.",
+        "price": 18.99,
+        "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 4,
+        "name": "Pasta Carbonara",
+        "description": "Creamy pasta with bacon and eggs.",
+        "price": 14.99,
+        "image": "https://images.unsplash.com/photo-1551892376-c73ba8b86727?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 7,
+        "name": "Ribeye Steak",
+        "description": "Juicy ribeye steak grilled to perfection with garlic butter.",
+        "price": 24.99,
+        "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&h=200&fit=crop"
+      }
+    ]
+  },
+  {
+    "category": "African Mains",
+    "dishes": [
+      {
+        "id": 11,
+        "name": "Jollof Rice",
+        "description": "Traditional West African one-pot rice dish with tomatoes, peppers, and aromatic spices. Served with grilled chicken or fish.",
+        "price": 12.99,
+        "image": "https://images.unsplash.com/photo-1585968721406-8c65f7d099d0?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 12,
+        "name": "Ethiopian Doro Wot",
+        "description": "Slow-cooked Ethiopian chicken stew with spiced berbere sauce, ginger, and hard-boiled eggs. Served with injera bread.",
+        "price": 13.99,
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 13,
+        "name": "Moroccan Chicken Tagine",
+        "description": "Tender chicken with dried apricots, almonds, and warm spices in a clay tagine. Served with couscous.",
+        "price": 15.99,
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 14,
+        "name": "Piri Piri Chicken",
+        "description": "South African spiced grilled chicken with hot piri piri peppers, garlic, and lemon. Served with rice and vegetables.",
+        "price": 14.99,
+        "image": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 15,
+        "name": "Nigerian Suya",
+        "description": "Grilled marinated beef or chicken strips with peanut spice rub. Served with lime and onions on the side.",
+        "price": 11.99,
+        "image": "https://images.unsplash.com/photo-1555939594-58d7cb561431?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 16,
+        "name": "West African Fufu",
+        "description": "Smooth pounded plantain and cassava served with rich palm butter soup and assorted proteins.",
+        "price": 12.99,
+        "image": "https://images.unsplash.com/photo-1609501676725-7186f017a4b1?w=300&h=200&fit=crop"
+      }
+    ]
+  },
+  {
+    "category": "Desserts",
+    "dishes": [
+      {
+        "id": 5,
+        "name": "Tiramisu",
+        "description": "Classic Italian dessert with coffee and mascarpone.",
+        "price": 6.99,
+        "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 8,
+        "name": "Cheesecake",
+        "description": "Rich and creamy cheesecake with berry topping.",
+        "price": 7.99,
+        "image": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=300&h=200&fit=crop"
+      }
+    ]
+  },
+  {
+    "category": "African Snacks",
+    "dishes": [
+      {
+        "id": 21,
+        "name": "Samosas",
+        "description": "Crispy pastry pockets filled with spiced potatoes, peas, and herbs. Served with tamarind chutney.",
+        "price": 5.99,
+        "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 22,
+        "name": "Spring Rolls",
+        "description": "Golden fried rolls with cabbage, carrots, and ginger. Served with sweet chili sauce.",
+        "price": 5.49,
+        "image": "https://images.unsplash.com/photo-1609501676725-7186f017a4b1?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 23,
+        "name": "Plantain Chips",
+        "description": "Crispy fried plantain slices seasoned with sea salt and a hint of spice. Perfect as an appetizer.",
+        "price": 4.99,
+        "image": "https://images.unsplash.com/photo-1571407367949-a7c8f236ff3f?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 24,
+        "name": "Puff Puff",
+        "description": "Soft West African fried dough balls dusted with cinnamon sugar. Sweet and addictive treat.",
+        "price": 4.49,
+        "image": "https://images.unsplash.com/photo-1585707630881-50f48e13ccd3?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 25,
+        "name": "Akara",
+        "description": "Nigerian bean fritters made with black-eyed peas and spices. Crispy outside, fluffy inside.",
+        "price": 5.99,
+        "image": "https://images.unsplash.com/photo-1576506335584-637ae8d5df13?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 26,
+        "name": "Shawarma",
+        "description": "Seasoned meat wrapped in pita bread with tahini sauce, vegetables, and pickles.",
+        "price": 7.99,
+        "image": "https://images.unsplash.com/photo-1586190203519-b21b2e9b24b9?w=300&h=200&fit=crop"
+      }
+    ]
+  },
+  {
+    "category": "African Drinks",
+    "dishes": [
+      {
+        "id": 31,
+        "name": "Hibiscus Tea",
+        "description": "Refreshing West African drink made from hibiscus flowers with a tart, fruity flavor. Served chilled or hot.",
+        "price": 3.99,
+        "image": "https://images.unsplash.com/photo-1597318372440-e02df6f67b00?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 32,
+        "name": "Mango Juice",
+        "description": "Fresh tropical mango juice blended with a hint of lime and ginger. Natural sweetness and vibrant flavor.",
+        "price": 4.49,
+        "image": "https://images.unsplash.com/photo-1553530666-ba2a8e36b6b5?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 33,
+        "name": "Tamarind Juice",
+        "description": "Tangy and refreshing African tamarind drink with natural pulp. A classic thirst quencher.",
+        "price": 3.99,
+        "image": "https://images.unsplash.com/photo-1567667018260-a0d02e735a3d?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 34,
+        "name": "Ginger & Lemongrass Drink",
+        "description": "Zesty and warming blend of fresh ginger and lemongrass. Perfect as hot or iced beverage.",
+        "price": 4.29,
+        "image": "https://images.unsplash.com/photo-1597318372440-e02df6f67b00?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 35,
+        "name": "Baobab Smoothie",
+        "description": "Nutrient-rich African baobab fruit smoothie with banana and honey. Creamy and naturally sweet.",
+        "price": 5.49,
+        "image": "https://images.unsplash.com/photo-1590301157890-4810ed1d4f8f?w=300&h=200&fit=crop"
+      },
+      {
+        "id": 36,
+        "name": "Spiced African Tea",
+        "description": "Traditional blend of rooibos tea with cinnamon, cloves, and star anise. Warm comforting beverage.",
+        "price": 3.79,
+        "image": "https://images.unsplash.com/photo-1597318372440-e02df6f67b00?w=300&h=200&fit=crop"
+      }
+    ]
+  }
+]

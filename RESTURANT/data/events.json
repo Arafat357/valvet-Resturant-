@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Wine Tasting Evening",
+    "date": "2026-04-15",
+    "description": "Join us for a selection of fine wines paired with appetizers.",
+    "image": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=300&h=200&fit=crop"
+  },
+  {
+    "id": 2,
+    "title": "Live Music Night",
+    "date": "2026-04-20",
+    "description": "Enjoy live jazz while dining.",
+    "image": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=200&fit=crop"
+  }
+]

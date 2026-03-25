@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Table - Checkout</title>
+    <link rel="stylesheet" href="../styles/reset.css">
+    <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/layout.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/forms.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__logo">Velvet Table</div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav__links" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="nav__cart-btn" id="cartBtn">Cart (0)</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <h1>Checkout</h1>
+            <div class="checkout__container">
+                <form class="checkout__form" id="checkoutForm" novalidate>
+                    <fieldset class="form-fieldset">
+                        <legend>Customer Information</legend>
+                        
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required">*</span></label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name"
+                                placeholder="John Doe"
+                                required 
+                                minlength="2"
+                                maxlength="100"
+                                aria-describedby="name-help">
+                            <small id="name-help" class="form-help">Letters only, minimum 2 characters</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone"
+                                placeholder="+1 (555) 123-4567"
+                                required 
+                                minlength="7"
+                                maxlength="20"
+                                aria-describedby="phone-help">
+                            <small id="phone-help" class="form-help">Enter a valid phone number (7+ characters)</small>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Delivery Details</legend>
+                        
+                        <div class="form-group">
+                            <label for="delivery">Delivery Type <span class="required">*</span></label>
+                            <select id="delivery" name="delivery" required aria-describedby="delivery-help">
+                                <option value="pickup">Pickup</option>
+                                <option value="delivery">Delivery</option>
+                            </select>
+                            <small id="delivery-help" class="form-help">Choose how you'd like to receive your order</small>
+                        </div>
+
+                        <div id="addressField" style="display:none;">
+                            <div class="form-group">
+                                <label for="address">Delivery Address <span class="required" id="address-required">*</span></label>
+                                <textarea 
+                                    id="address" 
+                                    name="address"
+                                    placeholder="123 Main St, Apartment 4B"
+                                    rows="3"
+                                    maxlength="300"
+                                    aria-describedby="address-help"></textarea>
+                                <small id="address-help" class="form-help">Enter your complete delivery address</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="instructions">Special Instructions (Optional)</label>
+                            <textarea 
+                                id="instructions" 
+                                name="instructions"
+                                placeholder="Any special requests or dietary preferences..."
+                                rows="3"
+                                maxlength="500"
+                                aria-describedby="instructions-help"></textarea>
+                            <small id="instructions-help" class="form-help">Tell us about any special requests</small>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn btn--primary btn--large">Place Order</button>
+                </form>
+
+                <aside class="checkout__summary">
+                    <h2>Order Summary</h2>
+                    <div id="orderSummary" role="region" aria-live="polite"></div>
+                    <div class="summary-total">
+                        <p><strong>Total:</strong> <span id="totalPrice">0.00</span></p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Velvet Table</p>
+    </footer>
+
+    <script src="../scripts/utils.js"></script>
+    <script src="../scripts/cart.js"></script>
+    <script src="../scripts/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Table - Menu</title>
+    <link rel="stylesheet" href="../styles/reset.css">
+    <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/layout.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/forms.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .menu-hero{background:linear-gradient(135deg, #D2691E 0%, #800020 100%);color:#fff;padding:var(--spacing-xxxl) var(--spacing-lg);text-align:center}.menu-hero h1{font-size:2.8rem;margin-bottom:var(--spacing-md);font-family:var(--font-heading)}.menu-hero p{font-size:1.1rem;opacity:0.95;max-width:600px;margin:0 auto}
+        .menu-controls{display:flex;gap:var(--spacing-lg);margin-bottom:var(--spacing-xl);flex-wrap:wrap;align-items:center}.menu-search{flex:1;min-width:200px}.menu-search input{width:100%;padding:var(--spacing-md);border:2px solid #ddd;border-radius:var(--border-radius-sm);font-size:1rem;transition:var(--transition)}.menu-search input:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px rgba(210,105,30,0.1)}
+        .menu-tabs{display:flex;gap:var(--spacing-md);flex-wrap:wrap;border-bottom:2px solid #eee;padding-bottom:var(--spacing-lg);margin-bottom:var(--spacing-xl)}.tab{padding:var(--spacing-md) var(--spacing-lg);background:transparent;border:2px solid #ddd;color:var(--color-text);border-radius:var(--border-radius-sm);cursor:pointer;font-weight:600;transition:var(--transition);font-size:0.95rem}.tab:hover{border-color:var(--color-primary);color:var(--color-primary)}.tab.active{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+        .menu-count{color:#999;font-size:0.9rem;padding-top:var(--spacing-lg)}
+        @media(max-width:768px){.menu-hero h1{font-size:2rem}.menu-controls{flex-direction:column}.menu-search{min-width:100%}.menu-tabs{gap:var(--spacing-sm)}.tab{padding:var(--spacing-sm) var(--spacing-md);font-size:0.85rem}}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__logo">Velvet Table</div>
+            <ul class="nav__links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="nav__cart-btn" id="cartBtn">Cart (0)</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="menu-hero">
+            <h1>Our Menu</h1>
+            <p>Discover our curated selection of premium dishes crafted with the finest ingredients</p>
+        </section>
+
+        <section class="section">
+            <div class="menu-controls">
+                <div class="menu-search">
+                    <input type="text" id="searchInput" placeholder="Search dishes..." aria-label="Search menu">
+                </div>
+            </div>
+
+            <nav class="menu-tabs" id="menuTabs">
+                <!-- Tabs will be generated here -->
+            </nav>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--spacing-lg)">
+                <h2 id="categoryTitle">All Dishes</h2>
+                <span class="menu-count" id="dishCount"></span>
+            </div>
+
+            <div class="menu__grid" id="menuGrid">
+                <!-- Dishes will be rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal__content">
+            <div class="cart-modal__header">
+                <h2>Your Cart</h2>
+                <button class="cart-modal__close" aria-label="Close">&times;</button>
+            </div>
+            <div class="cart-modal__body">
+                <div id="cartItems"></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="floating-cart-btn" id="floatingCart" aria-label="Open shopping cart">🛒 Cart</button>
+
+    <footer class="footer">
+        <p>&copy; 2026 Velvet Table</p>
+    </footer>
+
+    <script src="../scripts/utils.js"></script>
+    <script src="../scripts/app.js"></script>
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/cart.js"></script>
+    <script>
+        // Enhanced menu page functionality
+        const menuPage = {
+            menuData: [],
+            filteredData: [],
+            searchTerm: '',
+            activeCategory: 'all',
+            init: async function() {
+                try {
+                    const response = await fetch('../data/menu.json');
+                    this.menuData = await response.json();
+                    this.renderTabs();
+                    this.renderAllDishes();
+                    this.setupSearch();
+                } catch (error) {
+                    console.error('Error loading menu:', error);
+                }
+            },
+            renderTabs: function() {
+                const tabsContainer = document.getElementById('menuTabs');
+                const allButton = `<button class="tab active" data-category="all">All Dishes</button>`;
+                const categoryButtons = this.menuData.map(cat => 
+                    `<button class="tab" data-category="${cat.category.toLowerCase()}">${cat.category}</button>`
+                ).join('');
+                tabsContainer.innerHTML = allButton + categoryButtons;
+                
+                tabsContainer.querySelectorAll('.tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => this.filterByCategory(e.target));
+                });
+            },
+            renderAllDishes: function() {
+                const allDishes = this.menuData.flatMap(cat => cat.dishes);
+                this.filteredData = allDishes;
+                this.renderDishes(allDishes, 'All Dishes');
+            },
+            filterByCategory: function(tabElement) {
+                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                tabElement.classList.add('active');
+                
+                const category = tabElement.dataset.category;
+                this.activeCategory = category;
+                
+                if (category === 'all') {
+                    this.renderAllDishes();
+                } else {
+                    const categoryData = this.menuData.find(cat => cat.category.toLowerCase() === category);
+                    this.filteredData = categoryData ? categoryData.dishes : [];
+                    this.renderDishes(this.filteredData, categoryData.category);
+                }
+            },
+            setupSearch: function() {
+                const searchInput = document.getElementById('searchInput');
+                searchInput.addEventListener('input', (e) => {
+                    this.searchTerm = e.target.value.toLowerCase();
+                    this.applyFilters();
+                });
+            },
+            applyFilters: function() {
+                let filtered = this.filteredData;
+                if (this.searchTerm) {
+                    filtered = filtered.filter(dish => 
+                        dish.name.toLowerCase().includes(this.searchTerm) ||
+                        dish.description.toLowerCase().includes(this.searchTerm)
+                    );
+                }
+                this.renderDishes(filtered, document.getElementById('categoryTitle').textContent);
+            },
+            renderDishes: function(dishes, categoryName) {
+                const grid = document.getElementById('menuGrid');
+                document.getElementById('categoryTitle').textContent = categoryName;
+                document.getElementById('dishCount').textContent = `${dishes.length} item${dishes.length !== 1 ? 's' : ''}`;
+                
+                if (dishes.length === 0) {
+                    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#999;padding:var(--spacing-xl)">No dishes found</p>';
+                    return;
+                }
+                
+                grid.innerHTML = dishes.map(dish => `
+                    <article class="dish-card card">
+                        <img src="${dish.image}" alt="${dish.name}" loading="lazy" class="dish-card__image">
+                        <div class="dish-card__content">
+                            <h3>${dish.name}</h3>
+                            <p>${dish.description}</p>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:var(--spacing-lg)">
+                                <p class="dish-card__price">$${dish.price}</p>
+                                <button class="btn btn--primary" style="padding:var(--spacing-sm) var(--spacing-md);font-size:0.9rem" onclick="cart.addItem(${dish.id}, '${dish.name}', ${dish.price})">Add</button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+        };
+        
+        document.addEventListener('DOMContentLoaded', menuPage.init.bind(menuPage));
+    </script>
+</body>
+</html>

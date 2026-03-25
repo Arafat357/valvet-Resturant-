@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Table - Events</title>
+    <link rel="stylesheet" href="../styles/reset.css">
+    <link rel="stylesheet" href="../styles/variables.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/layout.css">
+    <link rel="stylesheet" href="../styles/responsive.css">
+    <link rel="stylesheet" href="../styles/forms.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__logo">Velvet Table</div>
+            <ul class="nav__links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav__cart-btn" id="cartBtn">Cart (0)</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <h1>Special Events</h1>
+            <div class="events__grid">
+                <!-- Events will be rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-modal" id="cartModal">
+        <!-- Cart content -->
+    </div>
+
+    <button class="floating-cart-btn" id="floatingCart">Cart</button>
+
+    <footer class="footer">
+        <p>&copy; 2026 Velvet Table</p>
+    </footer>
+
+    <script src="../scripts/app.js"></script>
+    <script src="../scripts/cart.js"></script>
+</body>
+</html>
